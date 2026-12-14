@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零状态无法填入 M.start，复位状态也无法见证。字母类型为空时仍有空词，此时只有单状态情形可同步。",
+      "clause": "state-and-alphabet",
+      "conclusion": "有限字母表可直接代入 Lean 目标。将任意字母类型压到同一状态集上的有限作用像，可用有限字母表版本推出 Lean 目标。",
+      "definitions": "σ 对应 Q，α 对应字母标签，Fintype.card σ 是 Q 的基数。Mathlib 的 DFA 结构含有 start : σ。",
+      "dependencies": "域的对应依赖固定 Mathlib 的 DFA.start 与 Fintype.card。有限作用像的论证只用有限状态上的全函数集合。",
+      "hypotheses": "Fintype σ 保证状态有限，M.start 保证状态非空。对有限 Q，字母到状态自映射的作用像至多有 n 的 n 次方种。",
+      "nonvacuity": "给任意正整数 n 取 n 个状态和一个把所有状态送到同一点的字母，即可构造满足同步前提的 DFA。",
+      "quantifiers": "α、σ、σ 的 Fintype 实例和 M 都在蕴含式外全称量化。状态数 n 由同一个 σ 决定，无需另量化 n。",
+      "scope_and_credit": "Steinberg v1 第 1 页把 Σ 取作状态自映射集的子集。按作用合并标签保留他的全称范围，无需增加群结构。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 α 为空时转移函数仍是全函数，空列表的求值仍有定义。当 σ 只有一个状态时，每一步都保持该状态。",
+      "clause": "total-transition",
+      "conclusion": "每对状态和字母产生一个后继。原问的确定且完全的自动机模型因此逐转移对应 Lean 的 DFA。",
+      "definitions": "固定 Mathlib 中 M.step 的类型为 σ → α → σ，柯里化的转移与题面中以状态字母有序对为输入的 δ 等价。",
+      "dependencies": "固定 Mathlib Mathlib/Computability/DFA.lean 中的 step、start、accept 和 evalFrom 给出全部所需接口。",
+      "hypotheses": "可对任意非空有限状态集任选一个初态和一个接受状态集合完成 DFA 结构。evalFrom 只读取 step 和给定的起始状态。",
+      "nonvacuity": "常值转移给出可同步实例。至少两个状态且所有字母都作恒等转移时，转移仍全部定义，同步前提为假。",
+      "quantifiers": "每个状态 q 与每个字母 a 都在转移函数的定义域中。自动机 M 先固定，随后才量化同步词和各起始状态。",
+      "scope_and_credit": "Steinberg 用状态集上的自映射作为字母。1964 年论文第 2 节将转移写作非空有限状态集和输入集上的全函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空词返回 q。单字母词恰好施行一次 step。多字母词按列表顺序施行各转移，保留可能不交换的转移次序。",
+      "clause": "left-to-right-evaluation",
+      "conclusion": "evalFrom 的输出与题面 δ 的扩张在空词时同为 q，在加首字母时有同一递推，故每个有限词的输出相同。",
+      "definitions": "evalFrom 以 q 为累积初值对列表按 List.foldl 调用 M.step。遇到首字母先做该步，再从后继状态读取词尾。",
+      "dependencies": "固定 Mathlib 版本的 DFA.evalFrom、evalFrom_nil 和 evalFrom_cons 直接给出定义和两种列表情形。",
+      "hypotheses": "全定义的 step 保证词的每一步都有后继。列表本身保证词长有限，字母类型是否有限都不影响逐步求值。",
+      "nonvacuity": "两状态上用交换状态的字母和恒定送到零的字母。先交换后归零与先归零后交换所得状态不同，显示顺序具有实质作用。",
+      "quantifiers": "对每个起始状态 q 和每个有限词 w 都有一个求值。里面的 q 始终是本次运行的起始状态，w 在该次求值中固定。",
+      "scope_and_credit": "Steinberg v1 第 1 页把词作用定义为状态集上的自由幺半群右作用。这与题面从左到右读取和 Mathlib 左折叠一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单状态时唯一状态可作 p，空词已经复位。多状态时空词保持各起点，无法找到对全部起点通用的 p。",
+      "clause": "common-reset-state",
+      "conclusion": "这个子式精确地刻画某个 w 是复位词，且同一判据分别用于同步前提的词和满足长度界的结论词。",
+      "definitions": "题面要求词作用的所有输出相同。对于非空状态集，这正是 Steinberg 写的像集大小等于一。",
+      "dependencies": "固定上游 DFA.IsSynchronizingWord 的定义逐字使用这一存在全称式。Mathlib evalFrom 提供每个起点的确定输出。",
+      "hypotheses": "M 的状态非空让常值输出有实际来源。对像集为单点的词，可取该单点作 p，再对所有起始状态验证等式。",
+      "nonvacuity": "两状态常值转移的单字母词满足子式，两状态恒等转移的单字母词不满足。这个判据能区分两种行为。",
+      "quantifiers": "先固定 M 和 w，继而选出一个 p，再对所有 q 使用该 p。p 可依赖 M 和 w，量词次序保证 p 对所有 q 共用。",
+      "scope_and_credit": "Steinberg v1 第 1 页与 1971 年论文第 290 页都以整个状态集的单点像定义复位。历史上的名称 directing word 指同一性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单状态且字母表为空时空词即可作前件见证。多状态且只有恒等动作时前件为假，蕴含式不要求出现复位词。",
+      "clause": "synchronization-premise",
+      "conclusion": "由可同步性推出存在达到平方上界的复位词。前件的词提供可同步性，结论的词可以凭另一构造取得。",
+      "definitions": "同步性是复位词的存在性。固定上游 DFA.IsSynchronizing 先存在量化列表，再应用 DFA.IsSynchronizingWord。",
+      "dependencies": "上游声明中显式参数 hM 的类型是 M.IsSynchronizing。展开该谓词及 IsSynchronizingWord 后正是冻结前件。",
+      "hypotheses": "唯一与转移动力学有关的前提是存在某个复位词，该词的长度没有上限。DFA 不额外要求强连通或特定生成元。",
+      "nonvacuity": "有两状态和一个把两态并到零的字母时，前件由这一个字母见证，目标在该实例中实际要求长度至多一。",
+      "quantifiers": "对每个 M，蕴含式的前件先取一个 w 再取一个 p，之后量化所有 q。结论另行量化它自己的 w 与 p。",
+      "scope_and_credit": "Steinberg 第 1 页只对已经可同步的自动机提出长度猜想。Černý 1964 年定理 2 刻画何时能同步，回答的是前件判定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两态以上不能用空词复位。空字母表只能生成空词，所以此时前件为真等价于状态数为一。",
+      "clause": "empty-word",
+      "conclusion": "单状态实例取空词时长度为零，恰好达到零上界。零状态已经被 DFA 的初态字段和共同终态的存在量词排除。",
+      "definitions": "List α 的空列表对应自由幺半群单位词。evalFrom q [] 等于 q，空列表的 length 为自然数零。",
+      "dependencies": "固定 Mathlib 的 DFA.evalFrom_nil 直接给出空词求值，固定上游 isSynchronizingWord_nil 给出与单一状态的等价式。",
+      "hypotheses": "当状态只有一个时，所有起始状态就是同一 p，因而无需任何字母。字母表为空时空列表依然存在。",
+      "nonvacuity": "取一个状态和空字母类型便有实际满足前件和后件的自动机。该实例体现零长度边界，而非依靠假前件。",
+      "quantifiers": "前件和结论各自存在量化任意有限列表。两处的列表范围都含空列表，没有隐含正长度约束。",
+      "scope_and_credit": "Steinberg 使用包含单位元的自由幺半群。即使按 1964 年论文要求字母表非空的约定，空字母表边界也由单状态直接覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不等式允许等号，单状态实例达到零。当给出反例时，长度恰好等于界仍满足目标，只有所有复位词均超界才构成否证。",
+      "clause": "quadratic-upper-bound",
+      "conclusion": "证明 wishpool_target_prop 即证普遍平方上界。经典逻辑下，其否定等价于存在可同步 DFA，其每个复位词都严格超界。",
+      "definitions": "w.length 与 n 都是自然数，n 等于 Fintype.card σ。自然数减一对正的 n 与题面的减法相同，^ 2 表示平方。",
+      "dependencies": "由同一列表的复位子式与自然数长度不等式构成合取。有限作用像的词投影和代表字母提升保留该合取的真假。",
+      "hypotheses": "使用可同步前件和非空有限状态，允许任意字母标签。没有对二字母、有限个状态数或附加 Cayley 转移作限制。",
+      "nonvacuity": "Černý 1964 年引理 1 对每个 n 至少为二给出二字母同步机，其最短复位词长恰达平方界，证实界的数值有约束力。",
+      "quantifiers": "对每个有限状态的 M 及其同步前提，须给出一个 w，使同一个 w 既有通用终态又满足长度界。可对不同 M 选择不同词。",
+      "scope_and_credit": "Steinberg v1 猜想 1 对应完整全称命题。1964 年给出尖锐下界，1971 年处理小规模和一般三次界，Shitov 的成果也是三次量级。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "881505b84bd265d075fc88b21e9a86d59581d4d8232b553e383f308ea3a5ef8a",
+  "repository": "lean4human/L4H-20261214-083411-04E7-SynchronizingAutomataHaveQuadraticLengthResetWords",
+  "reviewer_operation": "site-review-0d_c6FQpu3tJE5ia01T1J_7QZqessuSeFOzP0XCC8-A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Steinberg v1 第 1 页定义并完整提出同一个全称猜想。1971 年第 291 页把 n(k) 定义为 k 状态可导向机的最短导向词长度的上确界，并给出至少 (k−1)² 的下界。第 297 页注记 3 的等式因此等价于所有 k 上的同一普遍上界，论文汇总并处理了 k≤5。1964 年第 213 至 215 页验证尖锐例与较弱上界，结语仍要求改进上界。逐条对读英语、简体中文和冻结 Lean，状态域、总转移、词顺序、共同终点、同步前提和精确平方界均保留。有限作用像双向搬运见证，因而任意字母类型的 Lean 量化保留原问。冻结引文与原文范围吻合，固定形式化条目有 sorry，引用的其他成果只涉及更弱或受限的命题。",
+  "source_digest": "d8e20748fb52fb2158165beeb8c246b92f649eecd38824c791b09fe23508b050",
+  "target_id": "proposition"
+}

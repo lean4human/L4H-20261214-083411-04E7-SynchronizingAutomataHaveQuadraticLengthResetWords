@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4c3a446f8ae7a92a713931e4d4352d311d3cb8dfaecfc9b8b257270a700f2c0a",
-      "source": {
-        "revision": "9ce9141bfdf9fb2c509febdbb05b65be0b1ba786",
-        "path": "README.md",
-        "sha256": "d8e20748fb52fb2158165beeb8c246b92f649eecd38824c791b09fe23508b050",
-        "authors": [
-          "Ján Černý"
-        ],
-        "locator": "Steinberg, arXiv:0808.1429v1, printed p. 1, Section 1, Conjecture 1. Earlier equivalent hypothesis in Černý, Pirická and Rosenauerová, On Directable Automata (1971), printed p. 297, Remark 3.",
-        "prior_credit": "Steinberg attributes the conjecture to Ján Černý, who established the sharp lower bound in 1964. Černý, Alica Pirická and Blanka Rosenauerová treated the equivalent worst-case equality as a hypothesis in their 1971 paper."
-      },
       "reading": {
         "en": {
           "statement": "Does every synchronizing deterministic finite automaton with $n$ states admit a reset word $w$ whose length satisfies $|w| \\le (n-1)^2$?",
@@ -35,7 +23,43 @@
           "title": "Černý 猜想",
           "value": "形式化命题精确写出复位词长度的最优上界猜想，并明确它适用于所有可同步确定有限自动机。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空状态类型无法有 M.start。单状态时空词见证长度零。空字母表只产生空词，故可同步时只剩单状态。词长等于上界可满足目标。",
+        "correspondence": {
+          "conclusion": "结论存在一个有限词，该词将任意起点送到同一个可依赖此词的状态，并满足自然数长度 ≤ (状态数减一)²。证明该 Prop 或其否定分别给出对原问的肯定或否定答案。",
+          "correspondence": "原文学术定义下的自动机可任选 start 和 accept 后直接实例化 Lean。反向将任意 α 字母按其在有限 σ 上的转移函数投影到有限作用像。先投影同步见证，再对有限像用原猜想。逐字选原像把短词提升回 α，归纳保证长度与所有起点的求值同时保持。",
+          "definitions": "原文以有限状态集上全自映射的子集充当字母表，词按自由幺半群右作用求值，复位就是像集大小为一。Mathlib 的 DFA.step 给出全转移，DFA.evalFrom 按列表顺序求值。非空状态集上的单点像等价于一个共同终态见证。",
+          "hypotheses": "Lean 全称量化字母类型、有限状态类型及 DFA。非空由 DFA.start 保证，且前件明确存在共同终态。任意一个复位词即可成立同步前提。初态、接受态与群结构均无需约束。",
+          "reviewer": "site-review-0d_c6FQpu3tJE5ia01T1J_7QZqessuSeFOzP0XCC8-A",
+          "scope": "完整范围是所有正状态数上的可同步确定完全自动机。Steinberg 的 Cayley 图结果和第 6 节群族问题各有附加范围。1964 年尖锐例和指数界、1971 年小状态结论和三次界、Shitov 三次界均仅覆盖相应结果。",
+          "source_statement": "Benjamin Steinberg 的 arXiv:0808.1429v1 第 1 节猜想 1 位于 PDF 第 1 页及印本第 1 页，断言任意 n 状态可同步自动机都存在长度至多 (n−1)² 的复位词。冻结英文和中文均以同一全称问题表述。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。语义对照使用固定 Formal Conjectures 源文件的两个同步谓词及其引入的 Mathlib DFA 定义。数学对应为静态审核，题仓 CI 负责同一目标的正式 elaboration 和后续证明回执。",
+        "domains": "n 是当前状态集的基数。α 可任意选取，σ 具 Fintype，M.step 的定义域是所有状态和字母，w 是有限有序列表，p 与 q 都属于同一 σ。",
+        "evidence": {
+          "audit_sha256": "62ef13190037e385c1503b9d09ac0359df0f88a730e3e53dcfacc29568a4a5f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "881505b84bd265d075fc88b21e9a86d59581d4d8232b553e383f308ea3a5ef8a"
+        },
+        "nonvacuity": "每个正状态数都可用一个常值字母构造可同步 DFA。两状态恒等动作的例子会使前件为假，1964 年二字母族则使界可达到。",
+        "preparer": "site-publication-9ce9141bfdf9fb2c509febdbb05b65be0b1ba786",
+        "reviewer": "site-review-0d_c6FQpu3tJE5ia01T1J_7QZqessuSeFOzP0XCC8-A",
+        "source_sha256": "d8e20748fb52fb2158165beeb8c246b92f649eecd38824c791b09fe23508b050",
+        "target_digest": "4c3a446f8ae7a92a713931e4d4352d311d3cb8dfaecfc9b8b257270a700f2c0a"
+      },
+      "source": {
+        "authors": [
+          "Ján Černý"
+        ],
+        "locator": "Steinberg, arXiv:0808.1429v1, printed p. 1, Section 1, Conjecture 1. Earlier equivalent hypothesis in Černý, Pirická and Rosenauerová, On Directable Automata (1971), printed p. 297, Remark 3.",
+        "path": "README.md",
+        "prior_credit": "Steinberg attributes the conjecture to Ján Černý, who established the sharp lower bound in 1964. Černý, Alica Pirická and Blanka Rosenauerová treated the equivalent worst-case equality as a hypothesis in their 1971 paper.",
+        "revision": "9ce9141bfdf9fb2c509febdbb05b65be0b1ba786",
+        "sha256": "d8e20748fb52fb2158165beeb8c246b92f649eecd38824c791b09fe23508b050"
+      },
+      "state": "ready",
+      "target_digest": "4c3a446f8ae7a92a713931e4d4352d311d3cb8dfaecfc9b8b257270a700f2c0a"
     }
   }
 }
