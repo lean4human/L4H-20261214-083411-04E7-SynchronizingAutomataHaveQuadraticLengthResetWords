@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-083411-04E7-SynchronizingAutomataHaveQuadraticLengthResetWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4c3a446f8ae7a92a713931e4d4352d311d3cb8dfaecfc9b8b257270a700f2c0a",
+      "source": {
+        "revision": "df7344320b61048fbb1b29ff6fd12b9d1b931328",
+        "path": "README.md",
+        "sha256": "e0e66a8fde5ded97680bcee77aa1cdf3aaf760d78220db0f8b41aef8afa7cfc1",
+        "authors": [
+          "Ján Černý"
+        ],
+        "locator": "Steinberg, arXiv:0808.1429v1, printed p. 1, Section 1, Conjecture 1. Earlier equivalent hypothesis in Černý, Pirická and Rosenauerová, On Directable Automata (1971), printed p. 297, Remark 3.",
+        "prior_credit": "Steinberg attributes the conjecture to Ján Černý, who established the sharp lower bound in 1964. Černý, Alica Pirická and Blanka Rosenauerová treated the equivalent worst-case equality as a hypothesis in their 1971 paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every synchronizing deterministic finite automaton with $n$ states admit a reset word $w$ whose length satisfies $|w| \\le (n-1)^2$?",
+          "title": "Černý Conjecture",
+          "value": "A formal target makes the proposed sharp bound on the length of a reset word precise for all synchronizing deterministic finite automata."
+        },
+        "zh": {
+          "statement": "每个有 $n$ 个状态的可同步确定有限自动机，是否都存在复位词 $w$，其长度满足 $|w| \\le (n-1)^2$？",
+          "title": "Černý 猜想",
+          "value": "形式化命题精确写出复位词长度的最优上界猜想，并明确它适用于所有可同步确定有限自动机。"
+        }
+      }
+    }
+  }
 }
