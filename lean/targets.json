@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4c3a446f8ae7a92a713931e4d4352d311d3cb8dfaecfc9b8b257270a700f2c0a",
       "source": {
-        "revision": "df7344320b61048fbb1b29ff6fd12b9d1b931328",
+        "revision": "9ce9141bfdf9fb2c509febdbb05b65be0b1ba786",
         "path": "README.md",
-        "sha256": "e0e66a8fde5ded97680bcee77aa1cdf3aaf760d78220db0f8b41aef8afa7cfc1",
+        "sha256": "d8e20748fb52fb2158165beeb8c246b92f649eecd38824c791b09fe23508b050",
         "authors": [
           "Ján Černý"
         ],
